@@ -508,6 +508,9 @@ footer{background:rgba(5,10,20,.6)}
 .pinbox form{background:var(--ink);border:1px solid var(--gilt);padding:26px;width:min(340px,92vw);display:grid;gap:12px}.pinbox h4{font-size:1.2rem}
 .pinbox input{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--stone);padding:.8em;font-size:1.3rem;letter-spacing:.3em;text-align:center}.pinbox .err{color:#ff6b61;font-size:.85rem;min-height:1em}
 .pinbox .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.flchip{position:absolute;z-index:7;left:10px;right:10px;bottom:10px;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;background:rgba(7,13,24,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(226,171,92,.6)}
+.flchip.on{display:flex;animation:uIn .25s both}.flchip b{font-family:var(--f-display);font-weight:400;font-size:1.15rem;display:block}.flchip small{color:rgba(236,227,210,.85);font-size:.78rem}.flchip .btn{padding:.7em 1em;font-size:.7rem;white-space:nowrap}
+.bsel{touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -570,7 +573,7 @@ footer{background:rgba(5,10,20,.6)}
     <div class="bsel all" id="bsel">
       <div class="bcam" id="bcam"><img src="img/aerial.jpg" alt="Harbour Residence 1, 2, 3" draggable="false"><svg viewBox="0 0 1920 1082" id="bsvg"></svg></div>
       <div class="bhud"><span class="bcap" id="bcap"></span><button type="button" class="bback" id="bback"></button></div>
-      <div class="fltip" id="fltip"></div>
+      <div class="fltip" id="fltip"></div><div class="flchip" id="flchip"></div>
       <div class="planov" id="planov">
         <div class="pvhead"><div class="left"><button type="button" class="pvback" id="pvback"></button><div><h3 id="fl-title"></h3><div class="avail" id="fl-avail"></div></div></div>
           <div class="pvfl"><button type="button" id="flDn" aria-label="↓">↓</button><button type="button" id="flUp" aria-label="↑">↑</button><button type="button" id="zout" aria-label="−">−</button><button type="button" id="zin" aria-label="+">+</button></div></div>
@@ -890,16 +893,24 @@ function bselBuild(){
  $('bsvg').innerHTML=s;
  $('bsvg').querySelectorAll('.bo').forEach(p=>{p.onclick=()=>selB(p.dataset.b);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selB(p.dataset.b);}};});
  $('bsvg').querySelectorAll('.fb').forEach(p=>{const f=+p.dataset.f;
-  p.onclick=()=>openPlan(f);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPlan(f);}};
+  p.onclick=()=>{if(TOUCH){if(selF!==f){pickF(f);return;}}openPlan(f);};p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPlan(f);}};
   p.onmouseenter=()=>tip(f,true);p.onmouseleave=()=>tip(f,false);p.onfocus=()=>tip(f,true);p.onblur=()=>tip(f,false);});
  bsel.addEventListener('mousemove',e=>{const r=bsel.getBoundingClientRect(),t=$('fltip');t.style.left=(e.clientX-r.left)+'px';t.style.top=(e.clientY-r.top)+'px';});
 }
+
+const TOUCH=matchMedia('(hover:none)').matches;let selF=0;
+function pickF(f){selF=f;$('bsvg').querySelectorAll('.fls.on .fb').forEach(x=>x.classList.toggle('hot',+x.dataset.f===f));
+ const c=$('flchip');if(!U||!U[blk]){c.classList.remove('on');return;}const a=U[blk][String(f)].apts,ar=a.map(x=>x.area);
+ c.innerHTML=`<span><b>${FL()} ${f}</b><small>${APTS(a.length)} · ${Math.min(...ar)}–${Math.max(...ar)} m²</small></span><button type="button" class="btn solid" id="flgo">${T('Planı aç','Открыть план','Open plan')} →</button>`;
+ c.classList.add('on');$('flgo').onclick=e=>{e.stopPropagation();openPlan(f);};}
+function unpickF(){selF=0;$('flchip').classList.remove('on');$('bsvg').querySelectorAll('.fb.hot').forEach(x=>x.classList.remove('hot'));}
 function tip(f,on){const t=$('fltip');if(!on||!U){t.classList.remove('on');return;}const a=U[blk][String(f)].apts,ar=a.map(x=>x.area);
  t.innerHTML=`<b>${FL()} ${f}</b><span>${APTS(a.length)} · ${Math.min(...ar)}–${Math.max(...ar)} m²</span>`;t.classList.add('on');}
 function mob(){return innerWidth<=900;}
+let stVH=0,stW=0;function stableVH(){if(!stVH||innerWidth!==stW){stW=innerWidth;stVH=Math.max(innerHeight,document.documentElement.clientHeight);}return stVH;}
 function cam(){
  const W=bsel.clientWidth;let H;
- if(mob()){H=view==='all'?Math.round(W*.78):Math.min(Math.round(innerHeight*.74),700);bsel.style.height=H+'px';}else{bsel.style.height='';H=bsel.clientHeight;}
+ if(mob()){H=view==='all'?Math.round(W*.78):Math.min(Math.round(stableVH()*.74),700);bsel.style.height=H+'px';}else{bsel.style.height='';H=bsel.clientHeight;}
  let s,tx,ty;
  if(view==='all'){
   if(mob()){s=W/1460;tx=-265*s;ty=(H-1082*s)/2-40*s;}else{s=Math.max(W/1920,H/1082);tx=(W-1920*s)/2;ty=Math.min(0,Math.max(H-1082*s,H/2-640*s));}
@@ -909,7 +920,7 @@ function cam(){
   tx=Math.min(0,Math.max(W-1920*s,tx));ty=Math.min(0,Math.max(H-1082*s,ty));}
  bcam.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
 }
-function setView(v){view=v;setTimeout(()=>typeof edDraw==='function'&&edDraw(),0);bsel.classList.toggle('all',v==='all');bsel.classList.toggle('bld',v==='bld');bsel.classList.toggle('plan',v==='plan');
+function setView(v){view=v;typeof unpickF==='function'&&unpickF();setTimeout(()=>typeof edDraw==='function'&&edDraw(),0);bsel.classList.toggle('all',v==='all');bsel.classList.toggle('bld',v==='bld');bsel.classList.toggle('plan',v==='plan');
  $('bcap').textContent=v==='all'?T('Binaya toxunun','Нажмите на корпус','Tap a building'):v==='bld'?`Harbour ${blk} · ${T('mərtəbəni seçin','выберите этаж','choose a floor')}`:`Harbour ${blk}`;
  $('bcap').style.visibility=v==='plan'?'hidden':'visible';
  $('bback').textContent=T('← Bütün binalar','← Все корпуса','← All buildings');$('pvback').textContent=T('← Binaya qayıt','← К корпусу','← Back to building');
@@ -920,11 +931,11 @@ function setView(v){view=v;setTimeout(()=>typeof edDraw==='function'&&edDraw(),0
 function selB(b){blk=b;stbar();setView('bld');render(true);}
 function openPlan(f){fl=f;render(false);setView('plan');$('flDn').disabled=f<=1;$('flUp').disabled=f>=9;}
 $('bback').onclick=()=>setView('all');
-bsel.addEventListener('click',e=>{const t=e.target;if(t.closest('button,a,input,.u,.bo,.fb,.legend,.edh'))return;if(document.body.classList.contains('hbedit')&&view==='bld')return;
+bsel.addEventListener('click',e=>{const t=e.target;if(t.closest('button,a,input,.u,.bo,.fb,.legend,.edh,.flchip'))return;if(selF&&view==='bld'){unpickF();return;}if(document.body.classList.contains('hbedit')&&view==='bld')return;
  if(view==='plan'){const sv=t.closest('.scroller svg');if(sv&&curA.length){const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;curA.forEach(a=>a.r.forEach(r=>{x0=Math.min(x0,r[0]);y0=Math.min(y0,r[1]);x1=Math.max(x1,r[2]);y1=Math.max(y1,r[3]);}));const m=40;if(q.x>x0-m&&q.x<x1+m&&q.y>y0-m&&q.y<y1+m)return;}setView('bld');}
  else if(view==='bld'&&!t.closest('.planov')){setView('all');}});$('pvback').onclick=()=>setView('bld');
 $('flDn').onclick=()=>{if(fl>1)openPlan(fl-1);};$('flUp').onclick=()=>{if(fl<9)openPlan(fl+1);};
-addEventListener('resize',()=>cam());
+let camW=innerWidth;addEventListener('resize',()=>{if(mob()&&innerWidth===camW)return;camW=innerWidth;cam();});
 fetch('units.json').then(r=>r.json()).then(d=>{U=d;document.querySelectorAll('#blocks button').forEach(bt=>bt.onclick=()=>selB(bt.dataset.blk));$('zin').onclick=()=>setZoom(zoom+.5);$('zout').onclick=()=>setZoom(zoom-.5);bselBuild();stbar();render(true);setView('all');}).catch(()=>{$('ulist').textContent='—';});
 const flData=(b=blk,f=fl)=>U[b][String(f)];
 function setBlk(b){selB(b);}
