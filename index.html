@@ -511,6 +511,11 @@ footer{background:rgba(5,10,20,.6)}
 .flchip{position:absolute;z-index:7;left:10px;right:10px;bottom:10px;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;background:rgba(7,13,24,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(226,171,92,.6)}
 .flchip.on{display:flex;animation:uIn .25s both}.flchip b{font-family:var(--f-display);font-weight:400;font-size:1.15rem;display:block}.flchip small{color:rgba(236,227,210,.85);font-size:.78rem}.flchip .btn{padding:.7em 1em;font-size:.7rem;white-space:nowrap}
 .bsel{touch-action:pan-y}
+html{-webkit-tap-highlight-color:transparent}
+.bsel,.bsel *,#bsvg,#bsvg *,.planov svg *{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;outline:none}
+#bsvg .bo:focus,#bsvg .fb:focus,.planov .u:focus{outline:none}
+#bsvg .fb:focus:not(.hot){fill:rgba(226,171,92,0);stroke:rgba(236,227,210,.28);stroke-width:1}
+@media (hover:none){#bsvg .fb:hover:not(.hot){fill:rgba(226,171,92,0);stroke:rgba(236,227,210,.28);stroke-width:1}}
 </style>
 </head>
 <body>
