@@ -46,7 +46,7 @@ select:disabled{opacity:.45}
 .ps{display:flex;border:1px solid var(--line)}.ps button{min-height:44px;padding:0 15px;background:none;border:0;border-right:1px solid var(--line);color:var(--mute);font:500 15px Jost,sans-serif;cursor:pointer}.ps button:last-child{border:0}.ps button:hover{color:var(--gold)}.ps button[aria-pressed=true]{background:var(--gold);color:#2a1d12}
 @media(max-width:900px){.sun{grid-template-columns:auto 1fr}.ps{grid-column:1/-1}.ps button{flex:1;padding:0 4px}}
 @media(max-width:700px){.sun{padding:12px}.wrap{padding:28px 14px 44px}#stage{aspect-ratio:1/1.05}.sel{grid-template-columns:1fr 1fr}#out{grid-column:1/-1}.views{grid-template-columns:repeat(3,1fr)}.views button{font-size:14px;border-bottom:1px solid var(--line)}.lab{font-size:15px}}
-html,body{height:100%;overflow:hidden}body{min-height:0;background:#1d1510}.wrap{max-width:none;padding:0;height:100%;display:flex;flex-direction:column}.top,.sel{display:none}#stage{flex:1;min-height:0;aspect-ratio:auto;border:0}.views{border-width:1px 0 0}.sun{border-width:1px 0 0;padding:8px 16px}#tip{top:66px}
+html,body{height:100%;overflow:hidden}body{min-height:0;background:#1d1510}.wrap{max-width:none;padding:0;height:100%;display:flex;flex-direction:column}.top,.sel{display:none}#stage{flex:1;min-height:0;aspect-ratio:auto;border:0}.views{border-width:1px 0 0}.sun{border-width:1px 0 0;padding:8px 16px}#tip{top:66px}#tip i{display:block;font-style:normal;font-size:13px;color:var(--gold)}
 @media(max-width:900px){.wrap{padding:64px 0 0}#stage{flex:0 1 auto;aspect-ratio:1/1.2}#tip{top:16px}.views button{min-height:44px}.sun{padding:8px 12px}.clk b{font-size:24px}}
 </style>
 </head>
@@ -84,10 +84,10 @@ html,body{height:100%;overflow:hidden}body{min-height:0;background:#1d1510}.wrap
 <script type="module">
 import * as T from 'three';
 const $=s=>document.querySelector(s), stage=$('#stage');
-const QS=new URLSearchParams(location.search),LG={az:{hint:'Sağa-sola çevirin, binaya toxunun',back:'← Bütün binalar',v0:'Ön',v1:'Sağ yan',v2:'Dəniz tərəf',v3:'Sol yan',v4:'Ərazi',v5:'Yuxarıdan',live:'İndi',am:'Səhər',day:'Gündüz',art:'Qürub',night:'Gecə',load:'3D model yüklənir…',err:'Bu cihazda 3D görünüş açılmadı.',now:'Bakıda indi',site:'saytdakı işıq',man:'seçilmiş saat',rise:'Gün çıxır',set:'Gün batır',fl:f=>`${f}-${suf(f)} mərtəbə`,pick:'Mərtəbəyə toxunun, plan açılacaq'},
-ru:{hint:'Вращайте и нажмите на корпус',back:'← Все корпуса',v0:'Фасад',v1:'Справа',v2:'С моря',v3:'Слева',v4:'Территория',v5:'Сверху',live:'Сейчас',am:'Утро',day:'День',art:'Закат',night:'Ночь',load:'Загружается 3D-модель…',err:'На этом устройстве 3D-вид не открылся.',now:'сейчас в Баку',site:'свет как на сайте',man:'выбранное время',rise:'Восход',set:'Закат',fl:f=>`${f} этаж`,pick:'Нажмите на этаж, откроется план'},
-en:{hint:'Drag to rotate, tap a building',back:'← All buildings',v0:'Front',v1:'Right side',v2:'Sea side',v3:'Left side',v4:'Site',v5:'From above',live:'Now',am:'Morning',day:'Day',art:'Sunset',night:'Night',load:'Loading 3D model…',err:'3D view could not open on this device.',now:'Baku time now',site:'light as on the site',man:'chosen time',rise:'Sunrise',set:'Sunset',fl:f=>`Floor ${f}`,pick:'Tap a floor to open its plan'}};
-let LN='az';try{const l=QS.get('l')||localStorage.getItem('hb-lang');if(LG[l])LN=l}catch(e){}
+const QS=new URLSearchParams(location.search),LG={az:{hint:'Sağa-sola çevirin, binaya toxunun',back:'← Bütün binalar',v0:'Ön',v1:'Sağ yan',v2:'Dəniz tərəf',v3:'Sol yan',v4:'Ərazi',v5:'Yuxarıdan',live:'İndi',am:'Səhər',day:'Gündüz',art:'Qürub',night:'Gecə',load:'3D model yüklənir…',err:'Bu cihazda 3D görünüş açılmadı.',now:'Bakıda indi',site:'saytdakı işıq',man:'seçilmiş saat',rise:'Gün çıxır',set:'Gün batır',fl:f=>`${f}-${suf(f)} mərtəbə`,pick:'Mərtəbəyə toxunun, plan açılacaq',pick2:'Mərtəbəni seçin',again:'Planı açmaq üçün bir də toxunun'},
+ru:{hint:'Вращайте и нажмите на корпус',back:'← Все корпуса',v0:'Фасад',v1:'Справа',v2:'С моря',v3:'Слева',v4:'Территория',v5:'Сверху',live:'Сейчас',am:'Утро',day:'День',art:'Закат',night:'Ночь',load:'Загружается 3D-модель…',err:'На этом устройстве 3D-вид не открылся.',now:'сейчас в Баку',site:'свет как на сайте',man:'выбранное время',rise:'Восход',set:'Закат',fl:f=>`${f} этаж`,pick:'Нажмите на этаж, откроется план',pick2:'Выберите этаж',again:'Нажмите ещё раз, чтобы открыть план'},
+en:{hint:'Drag to rotate, tap a building',back:'← All buildings',v0:'Front',v1:'Right side',v2:'Sea side',v3:'Left side',v4:'Site',v5:'From above',live:'Now',am:'Morning',day:'Day',art:'Sunset',night:'Night',load:'Loading 3D model…',err:'3D view could not open on this device.',now:'Baku time now',site:'light as on the site',man:'chosen time',rise:'Sunrise',set:'Sunset',fl:f=>`Floor ${f}`,pick:'Tap a floor to open its plan',pick2:'Choose a floor',again:'Tap again to open the plan'}};
+let ARM=0,LN='az';try{const l=QS.get('l')||localStorage.getItem('hb-lang');if(LG[l])LN=l}catch(e){}
 const TXT=k=>LG[LN][k],applyLang=()=>{document.documentElement.lang=LN;for(const e of document.querySelectorAll('[data-k]'))e.textContent=TXT(e.dataset.k)};applyLang();
 const mobile=matchMedia('(max-width:700px),(pointer:coarse)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let seed=7; const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}, rr=(a,b)=>a+(b-a)*rnd();
@@ -380,9 +380,9 @@ let dirty=true,moved=false;
 function pick(b,f=0,fly=true){st.b=b;st.f=f;for(const n of[1,2,3]){const on=!b||b==n;B[n].g.visible=on;B[n].gh.visible=!on}pod.visible=true;R.shadowMap.needsUpdate=true;setBase();
  goal.tx=b?B[b].x:0;goal.ty=b?14:12;if(fly){goal.z=1;goal.el=b?.22:.21;if(b)goal.az=Math.round(goal.az/6.28318)*6.28318+.62}
  paint(b,f);$('#back').style.display=b?'block':'none';$('#hint').style.display=b||moved?'none':'block';$('#sb').value=b||'';const s=$('#sf');s.disabled=!b;s.value=f||'';
- $('#out').textContent=!b?'Binanı seçin':!f?`Harbour ${b}: mərtəbəni seçin`:`Harbour ${b}, ${f}-${suf(f)} mərtəbə. Saytda burada mərtəbə planı açılacaq.`;marks();dirty=true;if(b&&f)try{parent!==window&&parent.__hb3d&&parent.__hb3d.floor(b,f)}catch(e){}}
+ $('#out').textContent=!b?'Binanı seçin':!f?`Harbour ${b}: mərtəbəni seçin`:`Harbour ${b}, ${f}-${suf(f)} mərtəbə. Saytda burada mərtəbə planı açılacaq.`;marks();dirty=true;ARM=0;if(b&&f)try{parent!==window&&parent.__hb3d&&parent.__hb3d.floor(b,f)}catch(e){}}
 const suf=f=>({1:'ci',2:'ci',3:'cü',4:'cü',5:'ci',6:'cı',7:'ci',8:'ci',9:'cu'})[f];
-function paint(b,f){const t=$('#tip');if(b&&f){const m=B[b].floors[f-1];hl.geometry=m.geometry;hl.position.copy(m.position);hl.visible=true;t.innerHTML=`<b>Harbour ${b}</b>${TXT('fl')(f)}`;t.style.display='block'}else{hl.visible=false;if(b){t.innerHTML=`<b>Harbour ${b}</b>${TXT('pick')}`;t.style.display='block'}else t.style.display='none'}dirty=true}
+function paint(b,f){const t=$('#tip');if(b&&f){const m=B[b].floors[f-1];hl.geometry=m.geometry;hl.position.copy(m.position);hl.visible=true;t.innerHTML=`<b>Harbour ${b}</b>${TXT('fl')(f)}`;t.style.display='block'}else{hl.visible=false;if(b){t.innerHTML=`<b>Harbour ${b}</b>${TXT(mobile?'pick2':'pick')}`;t.style.display='block'}else t.style.display='none'}dirty=true}
 for(let f=1;f<=9;f++)$('#sf').add(new Option(f,f));
 $('#sb').onchange=e=>pick(+e.target.value||0);$('#sf').onchange=e=>pick(st.b,+e.target.value||0,false);$('#back').onclick=()=>pick(0);
 const rc=new T.Raycaster(),v2=new T.Vector2();
@@ -395,7 +395,7 @@ stage.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p){if(
  const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);trav+=Math.abs(dx)+Math.abs(dy);
  if(pts.size==2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(pd/d);pd=d;return}
  if(trav<6)return;const k=3.6/stage.clientWidth;goal.az-=dx*k;vel=-dx*k;if(e.pointerType=='mouse')goal.el+=dy*.004;clampG();gone();marks(true);dirty=true});
-const up=e=>{if(!pts.delete(e.pointerId))return;stage.classList.remove('drag');if(e.type=='pointerup'&&trav<6&&!pts.size){const h=hit(e);if(h)st.b?pick(h.b,h.f,false):pick(h.b)}else if(!calm)goal.az+=vel*6;dirty=true};
+const up=e=>{if(!pts.delete(e.pointerId))return;stage.classList.remove('drag');if(e.type=='pointerup'&&trav<6&&!pts.size){const h=hit(e);if(h){if(!st.b)pick(h.b);else if(e.pointerType!='mouse'&&ARM!=h.f){ARM=h.f;paint(st.b,h.f);$('#tip').insertAdjacentHTML('beforeend',`<i>${TXT('again')}</i>`)}else pick(h.b,h.f,false)}else if(st.b)pick(0)}else if(!calm)goal.az+=vel*6;dirty=true};
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 stage.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(1+e.deltaY*.004)}},{passive:false});
 const clampG=()=>{goal.el=Math.min(1.1,Math.max(.05,goal.el));goal.z=Math.min(st.b?1.6:5.2,Math.max(.42,goal.z))},zoom=k=>{goal.z*=k;clampG();dirty=true},gone=()=>{moved=true;$('#hint').style.display='none'};
