@@ -239,4 +239,9 @@ new MutationObserver(function(){if(from3&&!bs.classList.contains("plan")){from3=
 document.addEventListener("keydown",function(e){"Escape"===e.key&&box&&box.classList.contains("on")&&hide(1)});
 document.addEventListener("click",function(e){e.target.closest(".langsw button,[data-lang]")&&setTimeout(function(){if(!box)return;x.textContent=TX[lang()];var a=api();a&&a.lang(lang())},90)})}();
 </script>
+<style>.pvfl button.f3btn{width:auto;padding:0 12px;font-size:.78rem;letter-spacing:.1em}.pvfl button[aria-pressed=true]{border-color:var(--gilt);color:var(--gilt)}.planbox.f3 .scroller{visibility:hidden}.planbox canvas.f3c{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y;cursor:grab}.planbox.f3{min-height:min(62vh,420px)}</style>
+<script>
+/* Mərtəbənin 3D maketi: plan görünüşündə "3D" düyməsi (3d/floor.js). */
+!function(){var pf=document.querySelector("#planov .pvfl"),pb=document.getElementById("planbox");if(!pf||!pb||!window.WebGLRenderingContext)return;var b=document.createElement("button"),m;b.type="button";b.className="f3btn";b.id="f3btn";b.textContent="3D";b.setAttribute("aria-pressed","false");pf.insertBefore(b,pf.firstChild);b.onclick=function(e){e.stopPropagation();(m=m||import("./3d/floor.js")).then(function(x){x.toggle(b,pb)})}}();
+</script>
 </body> </html> 
