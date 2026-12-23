@@ -46,6 +46,13 @@ function on(box) {
   S.zb.forEach(b => b.addEventListener("click", S.zoom, true));
 
   cv.addEventListener("click", e => e.stopPropagation());
+  cv.addEventListener("wheel", e => {
+    if (e.ctrlKey) return;
+    const z = clamp(S.z * (e.deltaY < 0 ? 0.87 : 1.15), 0.25, 1.6);
+    if (z === S.z) return;
+    e.preventDefault();
+    S.z = z; S.dirty = true;
+  }, { passive: false });
   cv.addEventListener("pointerdown", down);
   cv.addEventListener("pointermove", move);
   cv.addEventListener("pointerup", up);
