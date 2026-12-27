@@ -73,6 +73,8 @@ function leafy({seed=3,H=7.25,R=2.25,y0=1.85,pads=34,per=9,size=1.12,seg=8,minR=
  const env=d=>{let k=.86;for(const[b,h]of bump)k+=h*Math.pow(Math.max(0,dot(b,d)),5);return k*(d[1]<0?1+.06*d[1]:1)};
  for(let i=0;i<pads;i++){const u=1-(i+.5)/pads*1.72,a=i*2.39996+rr(-.35,.35),q=Math.sqrt(Math.max(0,1-u*u)),d=nm([C(a)*q,u,N(a)*q]),k=env(d)*rr(.80,.98);pd.push({d,p:[d[0]*R*k,cy+d[1]*ry*k,d[2]*R*k],r:rr(.36,.70)*R/2.35})}
  for(let i=0;i<pads*.32;i++){const u=rr(-.6,.7),a=rnd()*2*PI,q=Math.sqrt(1-u*u),d=[C(a)*q,u,N(a)*q],k=rr(.25,.55);pd.push({d,p:[d[0]*R*k,cy+d[1]*ry*k,d[2]*R*k],r:.6,inn:1})}
+ /* a pad left apart from the crown moves in until it touches the next one */
+ for(const g of pd)for(let t=0;t<14;t++){let m=9,near=0;for(const h of pd)if(h!==g){const e=len(sub(g.p,h.p))-g.r-h.r;if(e<m)m=e;if(e<.22)near++}if(m<.06&&near>1)break;g.p=[g.p[0]*.95,cy+(g.p[1]-cy)*.95,g.p[2]*.95]}
  /* 2. limbs grow toward the pads and join the way branches do */
  const nodes=[{p:[0,-.12,0],par:-1}];const T0=[[.02,.35,.01],[.05,.8,.02],[.05,1.25,.05],[.02,1.7,.04],[-.02,2.15,.0],[0,2.65,-.03],[.05,3.2,0],[.06,3.8,.05],[.02,4.4,.04]];for(const p of T0)nodes.push({p,par:nodes.length-1});
  const order=pd.map((q,i)=>i).sort((a,b)=>len(sub(pd[a].p,[0,2.4,0]))-len(sub(pd[b].p,[0,2.4,0])));
@@ -130,10 +132,12 @@ K.push(mk([null,hedge({n:mobile?44:110})],[null,hedge({n:26,size:.72})],mL));
 /* low palms among the shrubs: only the crown shows */
 K.push(mk(palm({seed:52,n:mobile?18:30,seg:mobile?4:6,tseg:4,dry:0,L:2.9,W:.60}),palm({seed:52,n:14,seg:3,tseg:3,dry:0,crest:false,L:2.9,W:.80}),mP,mQ));K[K.length-1].nr=.55;
 K.push(mk([null,hedge({seed:9,n:mobile?92:250,Y:2.0,Z:.44,size:mobile?.44:.36,tp:2,sp:7})],[null,hedge({seed:9,n:46,Y:2.0,Z:.44,size:.74,tp:2,sp:7})],mL));
-const LK=0,PK=LS.length,CK=PK+PS.length,BK=CK+1,HK_=BK+1,LO_=HK_+1,HB_=LO_+1;
+/* round crowns of the roof gardens */
+K.push(mk([null,clump({seed:21,n:mobile?46:84,R:1,H:1.55,size:mobile?.74:.62})],[null,clump({seed:21,n:mobile?17:24,R:1,H:1.55,size:mobile?1.12:1.0})],mL));
+const LK=0,PK=LS.length,CK=PK+PS.length,BK=CK+1,HK_=BK+1,LO_=HK_+1,HB_=LO_+1,DM_=HB_+1;
 function grow(S,L){let q=77;const rn=()=>{q=(q*1664525+1013904223)>>>0;return q/4294967296},m4=new T.Matrix4(),P=new T.Vector3(),Q=new T.Quaternion(),Z=new T.Vector3(),UP=new T.Vector3(0,1,0);
  const put=(k,x,y,z,s,sy,c,ang)=>{m4.compose(P.set(x,y,z),Q.setFromAxisAngle(UP,ang===undefined?rn()*6.2832:ang),Z.set(s,sy,s));K[k].a.push(...m4.elements);K[k].c.push(...c)},tint=(d=.26,h=.16)=>{const t=1-d*.55+rn()*d,w=(rn()-.42)*h;return[t*(1+w),t,t*(1-w*.8)]};
- for(const[t,x,y,z,s,sy,ang]of L){if(t=='tree')put(LK+((rn()*LS.length)|0),x,y,z,s*1.04,sy*(.94+rn()*.12),tint());else if(t=='palm')put(PK+((rn()*PS.length)|0),x,y,z,s*1.05,sy,tint(.20,.10));else if(t=='low')put(LO_,x,y,z,s*1.1,sy,tint(.24,.10));else if(t=='hedge2')put(HB_,x,y,z,s,sy,[.60,.74,.50],ang);else if(t=='hedge')put(HK_,x,y,z,s,sy,tint(.16,.1).map(v=>v*.80),ang);else put(BK,x,y,z,s*1.08,sy*1.2,tint(.3,.2).map(v=>v*.86))}
+ for(const[t,x,y,z,s,sy,ang]of L){if(t=='dam')put(DM_,x,y,z,s,sy,ang);else if(t=='tree')put(LK+((rn()*LS.length)|0),x,y,z,s*1.04,sy*(.94+rn()*.12),tint());else if(t=='palm')put(PK+((rn()*PS.length)|0),x,y,z,s*1.05,sy,tint(.20,.10));else if(t=='low')put(LO_,x,y,z,s*1.1,sy,tint(.24,.10));else if(t=='hedge2')put(HB_,x,y,z,s,sy,[.60,.74,.50],ang);else if(t=='hedge')put(HK_,x,y,z,s,sy,tint(.16,.1).map(v=>v*.80),ang);else put(BK,x,y,z,s*1.08,sy*1.2,tint(.3,.2).map(v=>v*.86))}
  for(const k of K){k.n=k.a.length/16;k.a=new Float32Array(k.a);k.c=new Float32Array(k.c);k.f=new Uint8Array(k.n).fill(9);k.s=[0,1].map(j=>{const M=new T.InstancedBufferAttribute(new Float32Array(k.n*16),16),Cc=new T.InstancedBufferAttribute(new Float32Array(k.n*3),3);M.setUsage(T.DynamicDrawUsage);const ms=[0,1].map(i=>{if(!k.g[j][i]||!k.n)return null;const o=new T.InstancedMesh(k.g[j][i],k.m[i],0);o.instanceMatrix=M;if(i)o.instanceColor=Cc;o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.name=j?'y-agf':'ag-n';S.add(o);return o});return{M,Cc,ms}})}
  lx=1e9}
 /* near and far copies change places as the camera moves; a little slack, so nothing flips back and forth */
