@@ -1,0 +1,16 @@
+'use strict';/* Yeni il kampaniyası: iki geri sayım və qar dənələri. 15 yanvar 2027 bitəndə hamısı özü yox olur. */
+const YIL={son:Date.UTC(2027,0,15,20),yil:Date.UTC(2026,11,31,20),var(){return Date.now()<this.son}};
+{const iki=n=>(n<10?'0':'')+n,tm=(ms,u)=>{const x=Math.max(0,Math.floor(ms/1e3));return'<div class="tm">'+[Math.floor(x/86400),iki(Math.floor(x%86400/3600)),iki(Math.floor(x%3600/60)),iki(x%60)].map((n,i)=>`<div><b>${n}</b><small>${u[i]}</small></div>`).join('')+'</div>'};
+YIL.say=t=>{const e=document.getElementById('say2');if(!e)return;if(!YIL.var()){document.querySelectorAll('.nye,.kam,.qar').forEach(q=>q.remove());return}const n=Date.now();
+ e.innerHTML=`<div><div class="ad">${YIL.yil>n?t(W.ny1):''}</div>${YIL.yil>n?tm(YIL.yil-n,t(W.nyu)):`<b class="mb">${t(W.nym)}</b>`}</div><div><div class="ad">${t(W.ny2)}</div>${tm(YIL.son-n,t(W.nyu))}</div>`};
+/* ❄ formalı dənə: altı qollu, nazik */
+const dene=(sz,v,bl)=>{const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');if(!x)return c;const r=sz/2*.82;x.translate(sz/2,sz/2);if(bl)x.filter=`blur(${bl}px)`;x.strokeStyle='rgba(255,255,255,.92)';x.lineCap='round';
+ const B=[[[.3,.22],[.55,.2],[.76,.12]],[[.42,.3],[.7,.16]],[[.25,.15],[.45,.24],[.66,.18],[.84,.08]],[[.5,.34]]][v];
+ for(let k=0;k<6;k++){x.save();x.rotate(k*Math.PI/3);x.lineWidth=sz*.035;x.beginPath();x.moveTo(0,0);x.lineTo(0,-r);x.stroke();x.lineWidth=sz*.022;for(const q of B){const y=-r*q[0],l=r*q[1];x.beginPath();x.moveTo(0,y);x.lineTo(-l*.8,y-l*.65);x.moveTo(0,y);x.lineTo(l*.8,y-l*.65);x.stroke()}x.restore()}return c};
+let S=null,SB=null;
+YIL.qar=(ev,n)=>{if(!YIL.var()||matchMedia('(prefers-reduced-motion:reduce)').matches||!ev||ev.querySelector('.qar'))return;S=S||[0,1,2,3].map(v=>dene(64,v,0));SB=SB||[0,1,2,3].map(v=>dene(64,v,2.2));
+ const c=document.createElement('canvas');c.className='qar';c.setAttribute('aria-hidden','true');ev.append(c);const x=c.getContext('2d');if(!x)return;let w=0,h=0,F=[],on=false,raf=0,t=0;const olc=()=>{w=c.width=ev.clientWidth;h=c.height=ev.clientHeight};
+ const yeni=u=>{const d=Math.random(),y=d>.72,o=d>.35&&!y,v=Math.random()*4|0;return{x:Math.random()*w,y:u?-12:Math.random()*h,d,z:y?5.5+Math.random()*4:o?3.6+Math.random()*1.8:2.4+Math.random()*1.2,k:y||o?S[v]:SB[v],s:.25+d*.9,w:Math.random()*6.28,ws:.006+Math.random()*.012,sw:.25+Math.random()*.5,r:Math.random()*6.28,vr:(Math.random()-.5)*.02,b:Math.random()*6.28,bs:.01+Math.random()*.02,a:y?.75+Math.random()*.25:o?.5+Math.random()*.3:.25+Math.random()*.25}};
+ olc();for(let i=0;i<n;i++)F.push(yeni());
+ const cek=()=>{if(!c.isConnected){on=false;return}t+=.004;const k=Math.sin(t)*.35+Math.sin(t*2.7)*.15;x.clearRect(0,0,w,h);F.forEach((f,i)=>{f.y+=f.s;f.w+=f.ws;f.x+=Math.sin(f.w)*f.sw+k*(.4+f.d);f.r+=f.vr;f.b+=f.bs;if(f.y>h+12||f.x<-20||f.x>w+20){F[i]=yeni(1);return}x.globalAlpha=f.a;x.save();x.translate(f.x,f.y);x.rotate(f.r);x.scale(.55+.45*Math.abs(Math.cos(f.b)),1);x.drawImage(f.k,-f.z,-f.z,f.z*2,f.z*2);x.restore()});raf=on?requestAnimationFrame(cek):0};
+ new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(cek)}).observe(ev);addEventListener('resize',olc,{passive:true})}}
