@@ -135,13 +135,13 @@ export function heyet(X){
    const p2=new Shape();p2.p=[...pot.p];p2.n=[...pot.n];p2.c=[...pot.c];leaf(p2,mobile?12:22,.62,.44,.075,[.11,.20,.05]);
    const ch=new Shape(),fr=rgb(0x3a322c),cu=rgb(0xc9bfae);for(const x of[-.26,.23])for(const z of[-.26,.23])ch.box(x,0,z,x+.03,.40,z+.03,fr);ch.box(-.28,.38,-.28,.28,.47,.28,cu);ch.box(-.28,.47,-.30,.28,.86,-.22,cu);for(const x of[-.30,.26])ch.box(x,.40,-.28,x+.04,.62,.26,fr);
    const tb=new Shape();tb.box(-.02,0,-.02,.02,.46,.02,fr);tb.box(-.24,.46,-.24,.24,.49,.24,fr);tb.box(-.16,0,-.16,.16,.02,.16,fr);
-   const L={a:[],b:[],c:[],t:[]},m=new T.Matrix4(),q=new T.Quaternion(),up=V(0,1,0);
-   DATA.ba.forEach(([x,y,z,nx,nz,l],i)=>{const tx=nz?1:0,tz=nx?1:0,at=(u,d)=>V(x+tx*u-nx*d,y,z+tz*u-nz*d),put=(k,u,d,a,s)=>L[k].push([at(u,d),a,s]),e=rnd()<.5?-1:1;
+   const L={a:[],b:[],c:[],t:[]},ev=x=>x>31?1:x>-31?2:3,m=new T.Matrix4(),q=new T.Quaternion(),up=V(0,1,0);
+   DATA.ba.forEach(([x,y,z,nx,nz,l],i)=>{const tx=nz?1:0,tz=nx?1:0,at=(u,d)=>V(x+tx*u-nx*d,y,z+tz*u-nz*d),put=(k,u,d,a,s)=>L[k].push([at(u,d),a,s,ev(x)]),e=rnd()<.5?-1:1;
      if(rnd()<.66)put(rnd()<.55?'a':'b',e*(l/2-.42),.42,rnd()*6,rr(.85,1.2));if(l>3.4&&rnd()<.45)put('b',-e*(l/2-.45),.42,rnd()*6,rr(.8,1.1));
      if(l>2.4&&rnd()<.50){const f=Math.atan2(nx,nz),o=-e*rr(.1,.4);put('c',o-.62,.78,f+.35,1);put('c',o+.62,.78,f-.35,1);put('t',o,.70,f,1)}});
    const mP=lampLit(std(0xffffff,.78,0,{vertexColors:true,side:T.DoubleSide}),'.05');
-   for(const[k,g]of[['a',p1],['b',p2],['c',ch],['t',tb]]){const o=new T.InstancedMesh(g.out(),mP,L[k].length);L[k].forEach(([p,a,s],i)=>o.setMatrixAt(i,m.compose(p,q.setFromAxisAngle(up,a),V(s,s,s))));o.castShadow=false;o.receiveShadow=true;o.frustumCulled=false;o.name='eyv-'+k;S.add(o);BAL.push(o)}}
-  function lod(cam){const p=cam.position,n=Math.hypot(p.x,Math.max(0,p.y-30),p.z)<(mobile?150:260);for(const o of BAL)o.visible=n&&!X.cut();ARC.forEach((g,i)=>g.visible=X.cut()!=i+1)}
+   for(const[k,g]of[['a',p1],['b',p2],['c',ch],['t',tb]]){const G=g.out();for(const b of[1,2,3]){const l=L[k].filter(q=>q[3]==b);if(!l.length)continue;const o=new T.InstancedMesh(G,mP,l.length);o.userData.b=b;l.forEach(([p,a,s],i)=>o.setMatrixAt(i,m.compose(p,q.setFromAxisAngle(up,a),V(s,s,s))));o.castShadow=false;o.receiveShadow=true;o.frustumCulled=false;o.name='eyv-'+k;S.add(o);BAL.push(o)}}}
+  function lod(cam){const p=cam.position,n=Math.hypot(p.x,Math.max(0,p.y-30),p.z)<(mobile?150:260);for(const o of BAL)o.visible=n&&!X.cut()&&X.on(o.userData.b);ARC.forEach((g,i)=>g.visible=X.cut()!=i+1&&X.on(i+1))}
   return{lod}
 }
 const BAL=[],ARC=[];
