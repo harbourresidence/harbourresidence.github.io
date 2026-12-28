@@ -328,3 +328,38 @@ footer{font-size:16px;border-top:1px solid var(--xett)}
 .giris-t .dd{margin-top:28px;max-width:min(34vw,420px)}.giris-t .dd .d{flex:1 1 0;min-width:0;padding:11px 10px}
 }
 @media(min-width:901px) and (max-aspect-ratio:9/10){.giris picture{left:0;width:100%}.giris picture img{object-position:50% 31%}.giris:after{height:24%;background:linear-gradient(rgba(28,18,11,0),rgba(28,18,11,.72) 42%,#1c120b 100%)}.giris-t h1{max-width:none}}
+/* bina şəklindəki yazı: sağ yuxarıda, qaraltısız */
+.bina .ip{left:auto;bottom:auto;right:14px;top:14px;padding:0;border:0;border-radius:0;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:16px;font-weight:500;line-height:24px;letter-spacing:.02em;color:#fffaf0;text-shadow:0 0 3px rgba(30,16,8,.6),0 1px 9px rgba(30,16,8,.75),0 0 22px rgba(30,16,8,.5);pointer-events:none}
+.bina:after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:110px;pointer-events:none;background:linear-gradient(rgba(30,16,8,.42),rgba(30,16,8,.2) 45%,rgba(30,16,8,0))}
+.bina.yax .ip{top:24px}.bina .bz:focus-visible{fill:rgba(255,205,120,.3);outline:0}
+@media(min-width:901px){.bina .ip{right:20px;top:18px;font-size:17px}.bina.yax .ip{top:25px}}
+
+/* tam ad: HARBOUR altında RESIDENCE eyni loqonun içindədir */
+.soz{top:clamp(72px,10.4vh,108px)}.soz span{margin-top:9px;font-size:13.5px}
+.ftad{font-size:19px;color:var(--yazi);margin:0 0 8px}.xer .p{white-space:nowrap}
+@media(max-width:600px){.giris picture img{object-position:50% 34%}}
+@media(min-width:601px) and (max-width:900px){.soz{top:84px}}
+@media(min-width:901px),(min-aspect-ratio:9/10){.soz{top:22%}}
+
+/* ilk ekranda real dönmə */
+.giris .don{position:absolute;z-index:1;left:0;right:0;height:125vw;bottom:calc(var(--gt,172px) + 50px - 35vw);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 21%,#000 71%,rgba(0,0,0,.4) 79%,transparent 91%);mask-image:linear-gradient(transparent 0,#000 21%,#000 71%,rgba(0,0,0,.4) 79%,transparent 91%)}
+.giris .don.tut{cursor:grabbing}
+.giris .don picture{position:absolute;inset:0;width:100%;height:100%}
+.giris .don picture img,.giris .don canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none}
+.giris .don canvas{visibility:hidden}.giris .don.hazir canvas{visibility:visible}
+.giris:after{pointer-events:none}
+.giris-t{pointer-events:none}.giris-t .dd{pointer-events:auto}
+.idare{position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--gt,172px) + 14px);text-align:center;pointer-events:none;opacity:0;transition:opacity .6s}
+.doner .idare{opacity:1}
+.idare p{margin:0 0 9px;font-size:16px;line-height:20px;color:#fff6e6;text-shadow:0 0 3px rgba(20,12,6,.8),0 1px 9px rgba(20,12,6,.9);transition:opacity .5s}
+.toxundu .idare p{opacity:0}
+.idare div{position:relative;width:min(200px,46vw);height:2px;margin:0 auto;border-radius:2px;background:rgba(246,232,210,.42)}
+.idare b{position:absolute;top:-4px;left:var(--yer,30%);width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#efc88d}
+.don:focus-visible~.idare div{outline:2px solid #efc88d;outline-offset:9px}
+.donq{margin:0;padding:12px max(20px,calc(50% - 600px)) 22px;font-size:15px;line-height:1.5;color:var(--sol);background:linear-gradient(#1c120b,rgba(28,18,11,0))}.donq:has(+main>.nye){background:#1c120b;padding-bottom:0}
+@media(min-aspect-ratio:9/10){
+.giris .don{left:auto;right:0;bottom:0;width:min(72vw,128vh);height:min(56.25vw,100vh);-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.14) 7%,#000 24%),linear-gradient(transparent 0,#000 13%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.14) 7%,#000 24%),linear-gradient(transparent 0,#000 13%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.giris .don picture img,.giris .don canvas{object-position:35% 50%}
+.idare{left:auto;right:0;width:min(72vw,128vh);padding-left:9vw;bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){.idare p{transition:none}}

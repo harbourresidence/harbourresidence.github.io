@@ -20,5 +20,5 @@ window.pdfYig=J=>{const en=new TextEncoder(),D=[],of=[];let n=0;const yaz=b=>{co
  const x=n,m=3+J.length*3;yaz(`xref\n0 ${m}\n0000000000 65535 f \n${Array.from({length:m-1},(_,i)=>String(of[i+1]).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${m}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF\n`);return new Blob(D,{type:'application/pdf'})};
 window.pdfTeklif=async function(A,o){if(document.fonts){await Promise.all([document.fonts.load('400 40px "Noto Serif Display"','Əş'),document.fonts.load('400 40px Jost','Əş'),document.fonts.load('500 40px Jost','Əş')]).catch(()=>{});await document.fonts.ready}
  const J=[];for(const a of A){const c=await window.pdfVereq(a,o);J.push({w:c.width,h:c.height,u:Uint8Array.from(atob(c.toDataURL('image/jpeg',.9).split(',')[1]),q=>q.charCodeAt(0))})}
- const b=window.pdfYig(J),ad=A.length>1?'harbour-teklif.pdf':`harbour-${A[0].x[0]}-${A[0].x[1]}.pdf`;
+ const b=window.pdfYig(J),ad=A.length>1?'harbour-residence-teklif.pdf':`harbour-residence-${A[0].x[0]}-${A[0].x[1]}.pdf`;
  const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=ad;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}
