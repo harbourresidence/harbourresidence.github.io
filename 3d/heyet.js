@@ -94,7 +94,7 @@ export function heyet(X){
       return c;}
     vec3 lobby(){vec3 o=vec3(vL.x,vL.y,0.),d=normalize(vL-vE);d.z=max(-d.z,.02);float t,f,t2,f2;vec3 w=walls(o,d,t,f),c=things(o,d,t,w);if(f>.5&&c==w){vec3 h=o+d*t+vec3(0.,.002,0.),b=vec3(d.x,-d.y,d.z);vec3 g=walls(h,b,t2,f2);g=things(h,b,t2,g);c=c*.80+g*(.10+.45*pow(1.-b.y,4.));}return c;}
     `+s.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance*=lobby();')};
-  const sign=n=>{const m=new T.MeshStandardMaterial({color:0x070605,emissive:0xffffff,emissiveIntensity:1.2,roughness:.4,emissiveMap:txt(512,190,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#ffd993';g.font='300 92px Jost, "Helvetica Neue", Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Harbor .'+n,w/2,h/2+4)})});night.push([m,1.25,1.35]);return m};
+  const sign=n=>{const m=new T.MeshStandardMaterial({color:0x070605,emissive:0xffffff,emissiveIntensity:1.2,roughness:.4,emissiveMap:txt(512,190,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#ffd993';g.font='300 92px Jost, "Helvetica Neue", Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Harbour',w/2,h/2+4)})});night.push([m,1.25,1.35]);return m};
   /* building number, wall line, the way out, middle of the opening */
   for(const[n,x,s,z]of[[1,74.9,1,15.1],[2,-12.7,-1,15.1],[3,-49.3,1,15.1]]){const g=new T.Group();g.position.set(x,0,z);g.rotation.y=s>0?PI/2:-PI/2;
     g.add(show(gPan,mPan,'arch-p',false),show(gArch,mBr,'arch'),show(gGlow,mGl,'arch-l',false));
