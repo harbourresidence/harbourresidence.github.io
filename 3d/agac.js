@@ -1,14 +1,14 @@
 /* Trees: leafy trees, date palms, cypresses and shrubs. Built from leaf pictures drawn by bake.py; same engine, light and shadow as the page. */
 import * as T from './three.module.js';
 /* the pictures: colour above, shape below; surface directions; bark */
-export async function agacPx(){const g=async(f,w,h)=>{const r=await fetch(f);if(!r.ok)throw new Error(f);const img=await createImageBitmap(await r.blob());const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);return x.getImageData(0,0,w,h).data};
+export async function agacPx(F){const g=async(f,w,h)=>{const img=await createImageBitmap(new Blob([await F[f]],{type:'image/webp'}));const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);return x.getImageData(0,0,w,h).data};
  const[a,b,n,q]=await Promise.all([g('agac-yarpaq.webp',1024,2048),g('agac-palma.webp',1024,2048),g('agac-yon.webp',512,1024),g('agac-qabiq.webp',512,512)]);
  const two=d=>{const o=new Uint8Array(1024*1024*4);for(let y=0;y<1024;y++)for(let x=0;x<1024;x++){const i=((1023-y)*1024+x)*4,j=(y*1024+x)*4;o[i]=d[j];o[i+1]=d[j+1];o[i+2]=d[j+2];o[i+3]=d[j+1024*1024*4]}return o},cut=(d,W,x0,y0,w,h)=>{const o=new Uint8Array(w*h*4);for(let y=0;y<h;y++)o.set(d.subarray(((y0+y)*W+x0)*4,((y0+y)*W+x0+w)*4),(h-1-y)*w*4);return o};
  return{yarpaq:two(a),palma:two(b),yarpaqN:cut(n,512,0,0,512,512),palmaN:cut(n,512,0,512,512,512),qT:cut(q,512,0,0,256,512),qP:cut(q,512,256,0,256,512)}}
 export function agac(X){
 const{U,std,lampLit,mobile,px}=X;const PI=Math.PI,C=Math.cos,N=Math.sin;
 let sd=5;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296},rr=(a,b)=>a+(b-a)*rnd();
-const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],len=a=>Math.hypot(...a),nm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],len=a=>Math.sqrt(a[0]*a[0]+a[1]*a[1]+a[2]*a[2]),nm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 /* ---- pictures ---- */
 const AT=.40;
 function tex(d,w,h,o={}){const t=new T.DataTexture(d,w,h);t.colorSpace=o.lin?T.NoColorSpace:T.SRGBColorSpace;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=mobile?4:8;if(o.rep)t.wrapS=t.wrapT=T.RepeatWrapping;

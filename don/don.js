@@ -10,7 +10,7 @@ const hedd=v=>Math.max(0,Math.min(N-1,v)),yaxin=[...Array(N).keys()].sort((a,b)=
 /* əvvəl az kadr: ortadakılar və hər dördüncü. Qalanı yalnız adam çevirəndə gəlir, ona görə baxmayan yüklənmir */
 const az=yaxin.filter(i=>Math.abs(i-ILK)<=4||(i-ILK)%4==0);
 function novbeti(){const L=hami?yaxin.filter(i=>!hal[i]):az.filter(i=>!hal[i]);if(!L.length)return -1;if(!hami)return L[0];const g=Math.round(hedef),c=L.filter(i=>(i-ILK)%2==0),M=c.length?c:L;return M.reduce((a,b)=>Math.abs(b-g)<Math.abs(a-g)?b:a)}
-function yukle1(){if(!cx)return;while(yol<3){const i=novbeti();if(i<0)return;hal[i]=1;yol++;const m=new Image(),v=nov;m.decoding='async';
+function yukle1(){if(!cx)return;while(yol<3&&!window.__d3yuk){const i=novbeti();if(i<0)return;hal[i]=1;yol++;const m=new Image(),v=nov;m.decoding='async';
  const bit=ok=>{if(v!=nov)return;yol--;if(ok){K[i]=m;hal[i]=2;ev.classList.add('doner');ciz()}else{hal[i]=3;sehv[i]=(sehv[i]||0)+1;if(sehv[i]<3)setTimeout(()=>{if(v==nov){hal[i]=0;yukle1()}},2500)}yukle1()};
  m.onload=()=>{if(m.decode)m.decode().then(()=>bit(1),()=>bit(m.naturalWidth>0));else bit(1)};m.onerror=()=>bit(0);m.src=qov+String(i).padStart(2,'0')+'.webp'}}
 function sifirla(){nov++;yol=0;K=[];hal=[];sehv=[];son_k=-1;don.classList.remove('hazir');qov='don/'+(dik.matches?'p/':'w/');if(basladi)yukle1()}
@@ -34,7 +34,7 @@ don.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))retur
 don.addEventListener('keydown',e=>{const d={ArrowRight:2,ArrowLeft:-2,Home:-N,End:N}[e.key];if(!d)return;e.preventDefault();toxun();suret=0;hedef=hedd(hedef+d);oyat()});
 don.addEventListener('dragstart',e=>e.preventDefault());
 const dey=()=>{olc();sifirla()};if(dik.addEventListener)dik.addEventListener('change',dey);else if(dik.addListener)dik.addListener(dey);
-sifirla();ciz();
+sifirla();ciz();addEventListener('d3bos',()=>{if(basladi)yukle1()});
 /* səhifə tam açılandan sonra; zəif şəbəkədə yalnız toxunanda */
 const c=navigator.connection,zeif=c&&(c.saveData||/2g|3g/.test(c.effectiveType||''));
 if(zeif&&cx)ev.classList.add('doner');if(!zeif){const g=()=>setTimeout(basla,900);if(document.readyState=='complete')g();else addEventListener('load',g)}}

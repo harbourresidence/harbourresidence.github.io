@@ -112,19 +112,20 @@ function yol(){const m=/^#m-([123]-\d+)$/.exec(location.hash),x=m&&by(m[1]);if(x
 addEventListener('hashchange',yol);addEventListener('resize',()=>{const e=$('#bina');if(!e)return;e.classList.add('ilk');kamera();e.offsetWidth;e.classList.remove('ilk')});addEventListener('keydown',e=>{if(e.key!='Escape'||T3.on)return;if(!$('#sec').hidden)$('#sx').click();else if(ac)$('.men .g').click()});
 /* ---------- canlı 3D: düymə ilə açılır, mənzilin içinə də ora ilə girilir ---------- */
 const d3=$('#d3'),T3={on:0,hz:0,xt:0,ag:1,is:null,fr:null,gz:0};
-function yukle(){if(T3.fr||T3.xt)return;d3.innerHTML=`<div class="yuk" role="status"><span>${t(W.yuk)}</span><i></i></div><button type="button" class="bagla">${t(W.bagla)}</button>`;const f=document.createElement('iframe');f.title='Harbour Residence 3D';f.src='3d/index.html?v=20261228e#gir=1&t=art&l='+DL[L];f.allow='fullscreen';f.tabIndex=-1;T3.fr=f;d3.prepend(f);$('.bagla',d3).onclick=baglat}
+const d3bos=a=>{window.__d3yuk=a;if(!a)dispatchEvent(new Event('d3bos'))};
+function yukle(){if(T3.fr||T3.xt)return;d3.innerHTML=`<div class="yuk" role="status"><span>${t(W.yuk)}</span><i></i></div><button type="button" class="bagla">${t(W.bagla)}</button>`;const f=document.createElement('iframe');f.title='Harbour Residence 3D';f.src='3d/index.html?v=20261228f#gir=1&t=art&l='+DL[L];f.allow='fullscreen';f.tabIndex=-1;T3.fr=f;d3.prepend(f);$('.bagla',d3).onclick=baglat}
 const G3=()=>{const w=T3.fr&&T3.fr.contentWindow;if(!w)return null;try{return w.__gir||null}catch{return Object.fromEntries(['on','free','floor','ic','lang','yat'].map(k=>[k,(...a)=>w.postMessage({hbg:k,a},'*')]))}};
 addEventListener('message',e=>{const d=e.data;if(T3.fr&&e.source===T3.fr.contentWindow&&d&&Object.hasOwn(__hb3d,d.hb3))__hb3d[d.hb3](...(d.a||[]))});
 window.__hb3d={floor(b,f){baglat();if(ac)location.hash='explore';Q.b=+b;Q.f=+f;suzgec();setTimeout(()=>$('#plan').scrollIntoView(),60)},unit(b,f,u){const x=by(b+'-'+u);if(!x||!free(x))return;baglat();location.hash='m-'+b+'-'+u},
- yuk(p){d3.style.setProperty('--p',p+'%')},hazir(){T3.hz=1;if(T3.is&&T3.is[0]=='ic')d3.classList.add('otaq');d3.classList.remove('gozle');if(T3.is){const q=T3.is;T3.is=null;ise(q)}else if(!T3.on)yat()},
- xeta(){T3.xt=1;d3.classList.add('gizli');if(T3.on)baglat();const b=$('#bax3');if(b)b.hidden=true;T3.is=null;const g=$('#gir');if(g){g.insertAdjacentHTML('afterend',`<p class="izh">${t(W.yox3)}</p>`);g.remove()}},
+ yuk(p){d3.style.setProperty('--p',p+'%')},hazir(){T3.hz=1;d3bos(0);if(T3.is&&T3.is[0]=='ic')d3.classList.add('otaq');d3.classList.remove('gozle');if(T3.is){const q=T3.is;T3.is=null;ise(q)}else if(!T3.on)yat()},
+ xeta(){T3.xt=1;d3bos(0);d3.classList.add('gizli');if(T3.on)baglat();const b=$('#bax3');if(b)b.hidden=true;T3.is=null;const g=$('#gir');if(g){g.insertAdjacentHTML('afterend',`<p class="izh">${t(W.yox3)}</p>`);g.remove()}},
  agir(){},bagla(){baglat()}};
 function yat(){const g=G3();if(g&&T3.hz)g.yat(!T3.on&&(T3.gz||T3.ag?1:0)?1:0)}
 function ise([n,x]){const g=G3();if(!g)return;yat();if(n=='ic')g.ic({b:x[B_],f:x[F_],u:x[U_],t:x[T_],r:x[R_]},'z');else g.free()}
 const vv=window.visualViewport,olc=()=>{const s=d3.style;if(!T3.on||!vv||vv.scale>1.01){if(!T3.on)s.top=s.height='';return}s.top=vv.offsetTop+'px';s.height=vv.height+'px'};if(vv){vv.addEventListener('resize',olc);vv.addEventListener('scroll',olc)}
 function saxla(a){const s=document.body.style,h=document.documentElement;if(a){T3.y=scrollY;s.position='fixed';s.top=-T3.y+'px';s.left=s.right='0'}else{s.position=s.top=s.left=s.right='';h.style.scrollBehavior='auto';scrollTo(0,T3.y);h.style.scrollBehavior=''}olc()}
-function tam(n,x){if(T3.xt)return;yukle();if(!T3.on){T3.on=1;saxla(1)}d3.classList.remove('gizli');d3.classList.add('tam');d3.classList.toggle('otaq',n=='ic'&&T3.hz==1);document.body.classList.add('kilid');if(T3.hz)ise([n,x]);else{d3.classList.add('gozle');T3.is=[n,x]}try{T3.fr.contentWindow.focus()}catch{}}
-function baglat(){if(!T3.on)return;T3.on=0;saxla(0);T3.is=null;d3.classList.remove('tam','gozle','otaq');if(!ac)document.body.classList.remove('kilid');const g=G3();if(g&&T3.hz){g.on(1);if(T3.ag){d3.classList.remove('var');d3.classList.add('gizli')}else d3.classList.add('var');yat()}}
+function tam(n,x){if(T3.xt)return;if(!T3.hz)d3bos(1);yukle();if(!T3.on){T3.on=1;saxla(1)}d3.classList.remove('gizli');d3.classList.add('tam');d3.classList.toggle('otaq',n=='ic'&&T3.hz==1);document.body.classList.add('kilid');if(T3.hz)ise([n,x]);else{d3.classList.add('gozle');T3.is=[n,x]}try{T3.fr.contentWindow.focus()}catch{}}
+function baglat(){if(!T3.on)return;T3.on=0;d3bos(0);saxla(0);T3.is=null;d3.classList.remove('tam','gozle','otaq');if(!ac)document.body.classList.remove('kilid');const g=G3();if(g&&T3.hz){g.on(1);if(T3.ag){d3.classList.remove('var');d3.classList.add('gizli')}else d3.classList.add('var');yat()}}
 new IntersectionObserver(e=>{T3.gz=e[0].isIntersecting?0:1;yat()}).observe($('#giris'));
 /* ---------- başlanğıc ---------- */
 $$('#dil button').forEach(b=>b.onclick=()=>{L=+b.dataset.l;ls.set('hb-lang',DL[L]);const g=G3();if(g&&T3.hz)g.lang(DL[L]);sehife();if(ac)menzil(by(ac))});
